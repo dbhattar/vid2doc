@@ -16,6 +16,10 @@
       <a href="https://app.framewrite.cc/login" class="hero-button" data-reveal style="--reveal-delay: 200ms">
         Get started free &rarr;
       </a>
+      <p class="hero-workspace" data-reveal style="--reveal-delay: 240ms">
+        New: a private agent workspace.{' '}
+        <a href="https://workspace.framewrite.cc/gw/waitlist">Join the waitlist &rarr;</a>
+      </p>
     </div>
     <div class="hero-side">
       <a href="#agents" class="agent-card" data-reveal style="--reveal-delay: 120ms">
@@ -153,6 +157,23 @@
     text-decoration: none;
     box-shadow: var(--shadow-accent);
     transition: transform var(--duration-fast) var(--ease-spring), box-shadow var(--duration-fast) var(--ease);
+  }
+
+  .hero-workspace {
+    margin: 16px 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .hero-workspace a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .hero-workspace a:hover {
+    color: var(--accent);
   }
 
   .hero-button:hover {
