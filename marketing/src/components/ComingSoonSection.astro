@@ -1,7 +1,9 @@
 ---
 // Teaser for the agent workspace (built in the dsh-cloud project). Copy only
 // states what the workspace already does in testing: no pricing, no date, no
-// launch promises. The CTA reuses the newsletter form (id="newsletter").
+// launch promises. The CTAs go to the workspace gateway (workspace.framewrite.cc):
+// its waitlist page for people without an invite, its sign-in for those with one.
+const WORKSPACE_URL = 'https://workspace.framewrite.cc';
 const ICONS = {
   terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>',
   folder:
@@ -34,7 +36,7 @@ const parts = [
 
 <section class="soon" id="workspace">
   <div class="container">
-    <p class="eyebrow"><span class="soon-pill">Coming soon</span> Agent workspace</p>
+    <p class="eyebrow"><span class="soon-pill">Early access</span> Agent workspace</p>
     <h2>Give your agent a desk of its own.</h2>
     <p class="soon-sub">
       Agents on Framewrite turn your documents into answers. Next, they get a computer: a private, sandboxed workspace
@@ -64,11 +66,14 @@ const parts = [
     </div>
 
     <p class="soon-note">
-      <strong>Invite-only at first.</strong> We're letting people in a few at a time while we test. Leave your email
-      below and you'll hear from us when your spot opens.
+      <strong>Invite-only at first.</strong> We're letting people in a few at a time while we test. Join the waitlist
+      and we'll email you an invitation when your spot opens.
     </p>
 
-    <a href="#newsletter" class="soon-button">Get notified &darr;</a>
+    <div class="soon-actions">
+      <a href={`${WORKSPACE_URL}/gw/waitlist`} class="soon-button">Join the waitlist &rarr;</a>
+      <a href={WORKSPACE_URL} class="soon-link">Already invited? Open your workspace</a>
+    </div>
   </div>
 </section>
 
@@ -196,6 +201,25 @@ const parts = [
     text-decoration: none;
     box-shadow: var(--shadow-accent);
     transition: transform var(--duration-fast) var(--ease-spring), box-shadow var(--duration-fast) var(--ease);
+  }
+
+  .soon-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+
+  .soon-link {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .soon-link:hover {
+    color: var(--accent);
   }
 
   .soon-button:hover {
