@@ -110,6 +110,12 @@ server {{
     # otherwise nginx 413s large video uploads before FastAPI ever sees them.
     client_max_body_size 2100M;
 
+    # The API's self-description (every route, admin ones included, with its parameters) is not for the public internet. The app does not serve it
+    # unless ENABLE_API_DOCS is set (backend/app/security_config.py); this keeps it off even if that setting is ever turned on by mistake.
+    location ~ ^/(openapi\\.json|docs|redoc)(/|$) {{
+        return 404;
+    }}
+
     location / {{
         proxy_pass http://127.0.0.1:8000;
         proxy_set_header Host $host;

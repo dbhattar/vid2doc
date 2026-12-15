@@ -41,6 +41,11 @@ services:
       - "127.0.0.1:8000:8000"
     env_file:
       - .env
+    environment:
+      # Production unless told otherwise: with APP_ENV unset the api refuses to start on a placeholder JWT_SECRET (app/security_config.py).
+      # ./restart-containers.sh --dev sets development and turns the API docs on; a server's .env must NOT set these.
+      APP_ENV: ${APP_ENV:-production}
+      ENABLE_API_DOCS: ${ENABLE_API_DOCS:-}
     volumes:
       - ./data:/data
     depends_on:

@@ -92,6 +92,9 @@ Add a chip label in `frontend/components/AgentChat.tsx`'s `TOOL_LABELS`.
 
 ## API
 
+The interactive docs and OpenAPI schema (`/docs`, `/redoc`, `/openapi.json`) are
+off unless `ENABLE_API_DOCS=1`; this README is the reference.
+
 Every endpoint except `/health` and `/api/auth/google` requires
 `Authorization: Bearer <token>`, where the token is issued by
 `/api/auth/google` after verifying a Google Sign-In ID token — there is no
@@ -511,7 +514,9 @@ docker compose up --build
 |---|---|
 | `GOOGLE_CLIENT_ID` | Google OAuth Web Client ID, used to verify ID tokens on `/api/auth/google`. Also needed by the frontend as `NEXT_PUBLIC_GOOGLE_CLIENT_ID` |
 | `GOOGLE_CLIENT_SECRET` | Only needed for the Google Drive integration (see below) — plain Sign-In-with-Google doesn't need it |
-| `JWT_SECRET` | Signs the app session token returned by `/api/auth/google` (default is dev-only — generate a real one for prod, e.g. `openssl rand -hex 32`) |
+| `JWT_SECRET` | Signs the app session token returned by `/api/auth/google` (generate with `openssl rand -hex 32`). The API **refuses to start** if it is empty, a known placeholder (`change-me`) or shorter than 32 characters, unless `APP_ENV=development` |
+| `APP_ENV` | Defaults to `production`. Only `development` (also `dev`, `local`) lets the API start with a placeholder `JWT_SECRET` (it logs a warning). `./restart-containers.sh --dev` sets it |
+| `ENABLE_API_DOCS` | Off by default: `/openapi.json`, `/docs` and `/redoc` return 404 so the endpoint list is not public. Set `1` to turn them on locally (`--dev` does). Nginx also blocks these paths on the server |
 | `ENCRYPTION_KEY` | Encrypts stored Google Drive refresh tokens (see below). Generate with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` |
 | `ADMIN_EMAILS` | Comma-separated emails auto-granted admin access (`/admin` dashboard) on every login — only ever grants, never revokes |
 | `PAYMENTS_ENABLED` | Kill switch for new top-ups (default `true`) — set to `false` to disable `POST /api/billing/checkout/topup` during a Stripe-side incident, without affecting existing balances or job processing |
@@ -559,8 +564,9 @@ frontend) from one `docker compose up`, not just the API.
 2. Install Docker + the Compose plugin on the VPS.
 3. `cd backend && cp .env.example .env` and fill in real values for
    everything in the table above, in particular:
-   - A real `JWT_SECRET` (`openssl rand -hex 32`) — the dev default must
-     never be used in production.
+   - A real `JWT_SECRET` (`openssl rand -hex 32`) — the API will not start
+     with the placeholder, so set it **before** deploying this version.
+     Leave `APP_ENV` and `ENABLE_API_DOCS` unset on a server.
    - `CORS_ALLOWED_ORIGINS` — your real frontend origin (e.g.
      `https://app.framewrite.cc`), not `http://localhost:3000`.
    - `NEXT_PUBLIC_API_BASE_URL` — your real public API origin (e.g.
@@ -605,6 +611,11 @@ frontend) from one `docker compose up`, not just the API.
 The `data/` directory (Postgres's own data dir + uploads + output) lives on
 the VPS's local disk via the compose volume mounts — back it up like any
 other stateful service if you care about surviving a host rebuild.
+
+Tests for the docs switch, the secret check and the nginx block:
+`cd backend && python -m unittest discover -s tests` (needs only `fastapi`).
+After pulling this change, re-run the deploy fab task so nginx picks up the
+block for the schema paths.
 
 ## What's not in v1
 
