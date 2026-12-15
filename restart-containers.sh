@@ -37,6 +37,13 @@ for port in $PORTS; do
   fi
 done
 
+# Local development: placeholder secrets are tolerated (with a warning) and the interactive API docs (/docs) are on.
+# Production never goes through this script (deploy/fabfile.py), so it keeps the safe defaults.
+if [ "$DEV_MODE" = true ]; then
+  export APP_ENV="${APP_ENV:-development}"
+  export ENABLE_API_DOCS="${ENABLE_API_DOCS:-1}"
+fi
+
 echo "==> Starting containers"
 docker compose up -d --build
 

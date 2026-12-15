@@ -1,10 +1,17 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
+from .security_config import check_jwt_secret, docs_enabled, docs_kwargs
 from .routes import admin, agency_admin, agency_meetings, agents, announcements, audio, auth, billing, chat, convert, derived, documents, drive, feature_requests, feedback, health, jobs, keys, live, meetings, newsletter, preferences, public_jobs, review, scene_review, share, status, testimonials, topic_review, transcript, video_gen, video_output, youtube
 
-app = FastAPI(title="Framewrite API")
+# Fail at start-up, not at the first forged login, if sessions would be signed with a placeholder.
+check_jwt_secret(os.environ, settings.JWT_SECRET)
+
+# No /openapi.json, /docs or /redoc unless ENABLE_API_DOCS is set: they list every route, admin ones included.
+app = FastAPI(title="Framewrite API", **docs_kwargs(docs_enabled(os.environ)))
 
 app.add_middleware(
     CORSMiddleware,
