@@ -1,0 +1,54 @@
+---
+// A product screenshot from src/assets/screens (regenerate with `npm run screenshots`).
+// Optimised by astro:assets at build time. If a "<name>-dark.webp" exists it is shown in dark mode
+// (OS setting or the manual toggle), otherwise the light image is used in both themes.
+import { Image } from 'astro:assets';
+
+interface Props {
+  name: string;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+
+const { name, alt, widths = [640, 960, 1480], sizes = '(min-width: 900px) 740px, 92vw', loading = 'lazy', class: className } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/screens/*.webp', { eager: true });
+const light = all[`../assets/screens/${name}.webp`]?.default;
+const dark = all[`../assets/screens/${name}-dark.webp`]?.default;
+if (!light) throw new Error(`No screenshot src/assets/screens/${name}.webp: run "npm run screenshots"`);
+---
+
+<div class:list={['shot', className]}>
+  <Image src={light} alt={alt} widths={widths} sizes={sizes} loading={loading} class={dark ? 'shot-light' : undefined} />
+  {dark && <Image src={dark} alt="" aria-hidden="true" widths={widths} sizes={sizes} loading="lazy" class="shot-dark" />}
+</div>
+
+<style is:global>
+  .shot img {
+    width: 100%;
+    height: auto;
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    background: var(--paper-shade);
+  }
+  .shot .shot-dark {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .shot .shot-light {
+      display: none;
+    }
+    :root:not([data-theme='light']) .shot .shot-dark {
+      display: block;
+    }
+  }
+  :root[data-theme='dark'] .shot .shot-light {
+    display: none;
+  }
+  :root[data-theme='dark'] .shot .shot-dark {
+    display: block;
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+// One line per thing a video can become. Prices live in PricingTable.astro, not here.
+const outputs = [
+  { title: 'Full document', body: 'Headings, slides, diagrams and tables, composed.' },
+  { title: 'Concise notes', body: 'Short bullets, each linked to its moment in the video.' },
+  { title: 'Study guide', body: 'Key concepts, definitions and review questions.' },
+  { title: 'Research report', body: 'Your topics researched on the web, with sources.' },
+];
+---
+
+<section class="outputs" aria-label="What you can make">
+  <div class="container">
+    <ul>
+      {
+        outputs.map((o) => (
+          <li>
+            <h3>{o.title}</h3>
+            <p>{o.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .outputs {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 900px) {
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    ul {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+
+  li {
+    padding-top: 14px;
+    border-top: 2px solid var(--accent);
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    margin: 0 0 6px;
+  }
+
+  p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+</style>
