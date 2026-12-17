@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { ArchiveIcon, ClapperboardIcon, DriveIcon, JsonFileIcon, MarkdownFileIcon, MicrophoneIcon, PdfFileIcon, VideoCameraIcon, WordFileIcon } from "@/components/icons";
-import { apiFetch, ApiError, downloadAuthenticated } from "@/lib/api";
+import DownloadMenu from "@/components/DownloadMenu";
+import { ClapperboardIcon, MicrophoneIcon, VideoCameraIcon } from "@/components/icons";
+import { apiFetch, ApiError } from "@/lib/api";
 import { displayTitle, formatDuration, type Job } from "@/lib/jobs";
 import { useDriveStatus } from "@/lib/useDriveStatus";
 
@@ -64,87 +65,27 @@ export default function DocumentCard({ job }: { job: Job }) {
       </p>
 
       {!job.retention_expired && (
-        <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-line pt-3 text-ink-soft">
-          {job.video_url && (
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3">
+          {job.video_url ? (
             <Link
               href={`/dashboard/jobs/${job.job_id}`}
               title="Watch video"
-              className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-paper-shade hover:text-accent"
+              className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:bg-paper-shade hover:text-accent"
             >
               <ClapperboardIcon className="h-4 w-4 text-accent" />
               Watch
             </Link>
-          )}
-          {job.document_url && (
-            <button
-              onClick={() => downloadAuthenticated(job.document_url!, `${job.job_id}.md`)}
-              title="Download Markdown"
-              className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-paper-shade hover:text-accent"
-            >
-              <MarkdownFileIcon className="h-4 w-4 text-ink" />
-              Markdown
-            </button>
-          )}
-          {job.document_bundle_url && (
-            <button
-              onClick={() => downloadAuthenticated(job.document_bundle_url!, `${job.job_id}.zip`)}
-              title="Download Markdown + images (.zip)"
-              className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-paper-shade hover:text-accent"
-            >
-              <ArchiveIcon className="h-4 w-4 text-amber-600" />
-              ZIP
-            </button>
-          )}
-          {job.document_docx_url && (
-            <button
-              onClick={() => downloadAuthenticated(job.document_docx_url!, `${job.job_id}.docx`)}
-              title="Download Word"
-              className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-paper-shade hover:text-accent"
-            >
-              <WordFileIcon className="h-4 w-4 text-blue-700" />
-              Word
-            </button>
-          )}
-          {job.document_pdf_url && (
-            <button
-              onClick={() => downloadAuthenticated(job.document_pdf_url!, `${job.job_id}.pdf`)}
-              title="Download PDF"
-              className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-paper-shade hover:text-accent"
-            >
-              <PdfFileIcon className="h-4 w-4 text-ink-soft" />
-              PDF
-            </button>
-          )}
-          {job.document_transcript_json_url && (
-            <button
-              onClick={() => downloadAuthenticated(job.document_transcript_json_url!, `${job.job_id}.transcript.json`)}
-              title="Download Transcript JSON"
-              className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-paper-shade hover:text-accent"
-            >
-              <JsonFileIcon className="h-4 w-4 text-emerald-600" />
-              JSON
-            </button>
-          )}
-          {job.job_type !== "video_gen" && (driveConnected ? (
-            <button
-              onClick={handleSaveToDrive}
-              disabled={savingToDrive}
-              title="Save to Google Drive"
-              className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-paper-shade hover:text-accent disabled:cursor-default disabled:opacity-50"
-            >
-              <DriveIcon className="h-4 w-4" />
-              {savingToDrive ? "Saving..." : "Drive"}
-            </button>
           ) : (
             <Link
-              href="/settings/integrations"
-              title="Connect Google Drive in Settings to enable this"
-              className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-ink-soft/40 transition-colors hover:bg-paper-shade"
+              href={`/dashboard/jobs/${job.job_id}`}
+              className="rounded-md px-2 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:bg-paper-shade hover:text-accent"
             >
-              <DriveIcon className="h-4 w-4" />
-              Drive
+              Open
             </Link>
-          ))}
+          )}
+          {job.job_type !== "video_gen" && (
+            <DownloadMenu job={job} driveConnected={driveConnected} onSaveToDrive={handleSaveToDrive} savingToDrive={savingToDrive} size="sm" variant="outline" />
+          )}
         </div>
       )}
       {driveError && <p className="mt-2 text-xs text-status-error">{driveError}</p>}

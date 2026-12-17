@@ -5,15 +5,16 @@ import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import AuthenticatedVideo from "@/components/AuthenticatedVideo";
-import Button, { buttonClassName } from "@/components/Button";
+import Button from "@/components/Button";
 import Card from "@/components/Card";
 import ChatEnableControl from "@/components/ChatEnableControl";
 import ChatPanel from "@/components/ChatPanel";
 import DocumentPreview from "@/components/DocumentPreview";
+import DownloadMenu from "@/components/DownloadMenu";
 import FrameReviewPanel from "@/components/FrameReviewPanel";
 import JobOutputs from "@/components/JobOutputs";
 import MoreDocuments from "@/components/MoreDocuments";
-import { ArchiveIcon, ClapperboardIcon, DriveIcon, GlobeIcon, JsonFileIcon, MarkdownFileIcon, MicrophoneIcon, PdfFileIcon, VideoCameraIcon, WordFileIcon } from "@/components/icons";
+import { ClapperboardIcon, MicrophoneIcon, VideoCameraIcon } from "@/components/icons";
 import MediaPreviewPlayer, { type MediaPreviewHandle } from "@/components/MediaPreviewPlayer";
 import ProgressStepper from "@/components/ProgressStepper";
 import PublicConsentControl from "@/components/PublicConsentControl";
@@ -164,7 +165,8 @@ export default function JobDetailPage() {
         )}
       </div>
 
-      <div className="mt-4 flex items-center gap-2.5">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+      <div className="flex min-w-0 items-center gap-2.5">
         {job && (
           <span
             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
@@ -191,6 +193,11 @@ export default function JobDetailPage() {
           {job ? displayTitle(job) : "Job detail"}
         </h1>
       </div>
+      {job && (
+        <DownloadMenu job={job} driveConnected={driveConnected} onSaveToDrive={handleSaveToDrive} savingToDrive={savingToDrive} />
+      )}
+      </div>
+      {driveError && <p className="mt-3 text-sm text-status-error">{driveError}</p>}
 
       {error && <p className="mt-4 text-sm text-status-error">{error}</p>}
 
@@ -198,7 +205,7 @@ export default function JobDetailPage() {
 
       {job && (
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <Card className="p-6 lg:col-span-1">
+          <Card className="order-2 p-6 lg:order-1 lg:col-span-1">
             <dl className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <dt className="text-ink-soft">Status</dt>
@@ -209,34 +216,42 @@ export default function JobDetailPage() {
                 <dd className="font-medium text-ink">{new Date(job.created_at).toLocaleString()}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-ink-soft">Type</dt>
-                <dd className="font-medium text-ink">
-                  {job.job_type === "video_gen" ? "Video Gen" : <span className="capitalize">{job.job_type}</span>}
-                </dd>
-              </div>
-              <div className="flex justify-between">
                 <dt className="text-ink-soft">{job.job_type === "video" ? "Video length" : "Audio length"}</dt>
                 <dd className="font-medium text-ink">{formatDuration(job.duration_seconds)}</dd>
               </div>
-              {job.job_type === "video" && job.extract_frames != null && (
-                <div className="flex justify-between">
-                  <dt className="text-ink-soft">Frames</dt>
-                  <dd className="font-medium text-ink">
-                    {job.extract_frames ? "Included" : "Excluded (transcript only)"}
-                  </dd>
-                </div>
-              )}
-              {(job.status === "done" || job.status === "failed") && (
-                <div className="flex justify-between">
-                  <dt className="text-ink-soft">Took</dt>
-                  <dd className="font-medium text-ink">{formatElapsed(job)}</dd>
-                </div>
-              )}
               <div className="flex justify-between">
                 <dt className="text-ink-soft">Cost</dt>
                 <dd className="font-medium text-ink">{formatCents(job.billed_cents)}</dd>
               </div>
             </dl>
+            <details className="group mt-3 text-sm">
+              <summary className="cursor-pointer list-none text-ink-soft underline decoration-line underline-offset-2 hover:text-ink hover:decoration-current">
+                <span className="group-open:hidden">More details</span>
+                <span className="hidden group-open:inline">Fewer details</span>
+              </summary>
+              <dl className="mt-3 space-y-3">
+                <div className="flex justify-between">
+                  <dt className="text-ink-soft">Type</dt>
+                  <dd className="font-medium text-ink">
+                    {job.job_type === "video_gen" ? "Video Gen" : <span className="capitalize">{job.job_type}</span>}
+                  </dd>
+                </div>
+                {job.job_type === "video" && job.extract_frames != null && (
+                  <div className="flex justify-between">
+                    <dt className="text-ink-soft">Frames</dt>
+                    <dd className="font-medium text-ink">
+                      {job.extract_frames ? "Included" : "Excluded (transcript only)"}
+                    </dd>
+                  </div>
+                )}
+                {(job.status === "done" || job.status === "failed") && (
+                  <div className="flex justify-between">
+                    <dt className="text-ink-soft">Took</dt>
+                    <dd className="font-medium text-ink">{formatElapsed(job)}</dd>
+                  </div>
+                )}
+              </dl>
+            </details>
 
             {(job.status === "queued" || job.status === "processing") && (
               <div className="mt-4">
@@ -275,65 +290,6 @@ export default function JobDetailPage() {
               </div>
             )}
 
-            {job.status === "done" && !job.retention_expired && job.job_type !== "video_gen" && (
-              <div className="mt-6 flex flex-wrap gap-2">
-                {job.document_url && (
-                  <Button onClick={() => downloadAuthenticated(job.document_url!, `${job.job_id}.md`)}>
-                    <MarkdownFileIcon className="h-5 w-5" />
-                    Download Markdown
-                  </Button>
-                )}
-                {job.document_bundle_url && (
-                  <Button variant="outline" onClick={() => downloadAuthenticated(job.document_bundle_url!, `${job.job_id}.zip`)}>
-                    <ArchiveIcon className="h-5 w-5 text-amber-600" />
-                    Download Markdown + images (.zip)
-                  </Button>
-                )}
-                {job.document_docx_url && (
-                  <Button variant="outline" onClick={() => downloadAuthenticated(job.document_docx_url!, `${job.job_id}.docx`)}>
-                    <WordFileIcon className="h-5 w-5 text-blue-700" />
-                    Download Word
-                  </Button>
-                )}
-                {job.document_pdf_url && (
-                  <Button variant="outline" onClick={() => downloadAuthenticated(job.document_pdf_url!, `${job.job_id}.pdf`)}>
-                    <PdfFileIcon className="h-5 w-5 text-ink-soft" />
-                    Download PDF
-                  </Button>
-                )}
-                {job.document_transcript_json_url && (
-                  <Button
-                    variant="outline"
-                    onClick={() => downloadAuthenticated(job.document_transcript_json_url!, `${job.job_id}.transcript.json`)}
-                  >
-                    <JsonFileIcon className="h-5 w-5 text-emerald-600" />
-                    Download Transcript JSON
-                  </Button>
-                )}
-                {job.research_url && (
-                  <Button variant="outline" onClick={() => downloadAuthenticated(job.research_url!, `${job.job_id}.research.md`)}>
-                    <GlobeIcon className="h-5 w-5 text-accent" />
-                    Download Research
-                  </Button>
-                )}
-                {driveConnected ? (
-                  <Button variant="outline" onClick={handleSaveToDrive} disabled={savingToDrive}>
-                    <DriveIcon className="h-5 w-5" />
-                    {savingToDrive ? "Saving..." : "Save to Drive"}
-                  </Button>
-                ) : (
-                  <Link
-                    href="/settings/integrations"
-                    title="Connect Google Drive in Settings to enable this"
-                    className={buttonClassName("outline", "text-ink-soft")}
-                  >
-                    <DriveIcon className="h-5 w-5" />
-                    Save to Drive
-                  </Link>
-                )}
-              </div>
-            )}
-            {driveError && <p className="mt-3 text-sm text-status-error">{driveError}</p>}
 
             {/* Public sharing (routes/share.py) only ever serves document_url --
                 video_gen jobs have no document, so the share link would 404.
@@ -362,7 +318,7 @@ export default function JobDetailPage() {
               )}
           </Card>
 
-          <div className="space-y-6 lg:col-span-2">
+          <div className="order-1 space-y-6 lg:order-2 lg:col-span-2">
             {job.status !== "done" && (
               <Card className="p-6">
                 <ProgressStepper job={job} />
@@ -372,18 +328,6 @@ export default function JobDetailPage() {
             {job.status === "done" && !job.retention_expired && job.job_type === "video_gen" && job.video_url && (
               <Card className="p-6">
                 <AuthenticatedVideo src={job.video_url} className="w-full bg-ink" />
-              </Card>
-            )}
-
-            {job.chat_enabled && (
-              <Card className="grid gap-4 p-6 md:grid-cols-2">
-                <MediaPreviewPlayer
-                  ref={chatMediaRef}
-                  jobId={job.job_id}
-                  kind={job.job_type === "audio" ? "audio" : "video"}
-                  className="w-full rounded-md bg-ink"
-                />
-                <ChatPanel jobId={job.job_id} onCitationClick={(start, end) => chatMediaRef.current?.playRange(start, end)} />
               </Card>
             )}
 
@@ -416,6 +360,18 @@ export default function JobDetailPage() {
                   <DocumentPreview markdownUrl={job.document_url} bordered={false} />
                 </Card>
               )
+            )}
+
+            {job.chat_enabled && (
+              <Card className="grid gap-4 p-6 md:grid-cols-2">
+                <MediaPreviewPlayer
+                  ref={chatMediaRef}
+                  jobId={job.job_id}
+                  kind={job.job_type === "audio" ? "audio" : "video"}
+                  className="w-full rounded-md bg-ink"
+                />
+                <ChatPanel jobId={job.job_id} onCitationClick={(start, end) => chatMediaRef.current?.playRange(start, end)} />
+              </Card>
             )}
 
             {job.status === "done" && !job.retention_expired && job.research_url && (

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-import { BillingIcon, BotIcon, ChevronIcon, CloseIcon, DashboardIcon, DocumentIcon, DriveIcon, KeyIcon, LiveIcon, MicrophoneIcon, SettingsIcon, ShieldIcon, UsersIcon, VideoCameraIcon, WalletIcon } from "@/components/icons";
+import { BotIcon, ChevronIcon, CloseIcon, DashboardIcon, DocumentIcon, LiveIcon, MicrophoneIcon, SettingsIcon, ShieldIcon, UsersIcon, VideoCameraIcon, WalletIcon } from "@/components/icons";
 import ThemeToggle from "@/components/ThemeToggle";
 import UserMenu from "@/components/UserMenu";
 import type { CurrentUser } from "@/lib/auth";
@@ -26,12 +26,9 @@ const PRIMARY_NAV_LINKS = [
   { href: "/agents", label: "Agents", Icon: BotIcon },
 ];
 
-const SETTINGS_NAV_LINKS = [
-  { href: "/settings", label: "Settings", Icon: SettingsIcon },
-  { href: "/settings/api-keys", label: "API keys", Icon: KeyIcon },
-  { href: "/settings/integrations", label: "Integrations", Icon: DriveIcon },
-  { href: "/settings/billing", label: "Billing", Icon: BillingIcon },
-];
+// One entry: Settings has its own tab bar (profile, API keys, integrations, billing),
+// so four sidebar links to the same place only made the list longer.
+const SETTINGS_NAV_LINKS = [{ href: "/settings", label: "Settings", Icon: SettingsIcon }];
 
 const ADMIN_NAV_LINK = { href: "/admin", label: "Admin", Icon: ShieldIcon };
 
@@ -98,10 +95,9 @@ export default function Sidebar({
   const pathname = usePathname();
   // "/dashboard" itself is exact-match only -- otherwise it'd also light up
   // for "/dashboard/video" etc., which have their own nav entries now.
-  // "/settings" is exact-match too: its sub-pages (API keys, billing...) have
-  // their own entries.
+  // "/settings" stays lit on its sub-pages (API keys, billing...): they are tabs of it.
   const isActive = (href: string) =>
-    href === "/dashboard" || href === "/settings" ? pathname === href : pathname === href || pathname?.startsWith(`${href}/`);
+    href === "/dashboard" ? pathname === href : pathname === href || pathname?.startsWith(`${href}/`);
 
   // Tapping a nav link should close the mobile drawer, same as any standard
   // off-canvas menu -- otherwise it stays open, covering the page you just
