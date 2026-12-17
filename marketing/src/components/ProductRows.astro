@@ -1,0 +1,119 @@
+---
+import Screenshot from './Screenshot.astro';
+
+// What you can do with finished documents. Each row: a short pitch beside the real screen.
+const rows = [
+  {
+    id: 'agents',
+    kicker: 'AI agents',
+    title: 'Ask your documents anything.',
+    body: 'Build an agent from your finished documents. It searches them, cites them and remembers earlier conversations.',
+    shot: 'agents',
+    alt: 'An agent answering a question from three documents, with its knowledge base, tools and memory beside the chat',
+    link: { href: 'https://app.framewrite.cc/login', text: 'Build an agent' },
+  },
+  {
+    id: 'meetings',
+    kicker: 'Meetings · preview',
+    title: 'Send a notetaker to the call.',
+    body: 'Paste a Meet, Zoom or Teams link. A notetaker joins, records, and sends you a transcript with decisions and action items.',
+    shot: 'meetings',
+    alt: 'A list of scheduled and captured meetings with a button to view the notes',
+    link: { href: 'https://app.framewrite.cc/login', text: 'Try meetings' },
+  },
+  {
+    id: 'workspace',
+    kicker: 'Workspace · invite only',
+    title: 'A private workspace for longer jobs.',
+    body: 'A sandboxed place where an agent runs commands and works through files while you do something else.',
+    shot: 'workspace',
+    alt: 'The Framewrite Workspace dashboard with four sandboxes, one in use',
+    link: { href: 'https://workspace.framewrite.cc/gw/waitlist', text: 'Join the waitlist' },
+  },
+];
+---
+
+<section class="rows" id="features">
+  <div class="container">
+    {
+      rows.map((r) => (
+        <article class="row" id={r.id}>
+          <div class="row-copy">
+            <p class="eyebrow">{r.kicker}</p>
+            <h2>{r.title}</h2>
+            <p class="row-body">{r.body}</p>
+            <a href={r.link.href} class="row-link">
+              {r.link.text} &rarr;
+            </a>
+          </div>
+          <Screenshot name={r.shot} alt={r.alt} />
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .rows {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 56px;
+    align-items: center;
+    padding: 64px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .row:first-child {
+    border-top: 0;
+  }
+
+  .row:nth-child(even) {
+    grid-template-columns: 8fr 4fr;
+  }
+
+  .row:nth-child(even) .row-copy {
+    order: 2;
+  }
+
+  @media (max-width: 900px) {
+    .row,
+    .row:nth-child(even) {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 44px 0;
+    }
+
+    .row:nth-child(even) .row-copy {
+      order: 0;
+    }
+  }
+
+  h2 {
+    font-size: var(--step-3);
+    margin: 10px 0 14px;
+    line-height: 1.1;
+  }
+
+  .row-body {
+    max-width: 42ch;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .row-link {
+    display: inline-block;
+    margin-top: 18px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .row-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

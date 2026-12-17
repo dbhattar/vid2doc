@@ -1,40 +1,31 @@
 ---
 const faqs = [
   {
-    q: 'What are AI agents?',
-    a: "An agent is a chat assistant you build from your own finished documents. You choose which documents it knows, which tools it can use (search your documents, search the web, read a web page, research a topic, email you a result, or save it to Google Drive), and optional skills like a meeting summarizer or study guide. It remembers what mattered from earlier conversations. Agents are free while they're in testing.",
-  },
-  {
-    q: 'What is the agent workspace, and how do I get in?',
-    a: "It is a private, sandboxed workspace where an agent can run commands, work through files and finish tasks while you do something else, at workspace.framewrite.cc. It is invite-only while we test: join the waitlist and we will email you an invitation when your place opens.",
-  },
-  {
     q: 'How much does it cost?',
-    a: "$1.00/hour for video (full pipeline: transcript, slides/diagrams pulled out, and a real composed document), concise notes and study guides made from a finished video are free for now, $2.00/hour of video for deeper research reports (which include web search), and $0.40/hour for audio-only (verbatim, speaker-tagged transcript, no document composition — live recordings included). No subscription, no plans — billed exactly proportional to length.",
+    a: '$1.00 per hour of video for a document, notes or a study guide, $2.00 per hour for a research report, and $0.40 per hour for audio-only transcripts. No subscription; billed in proportion to length. New accounts get a free credit for 10 minutes of video.',
   },
   {
-    q: 'Do I need to add money right away?',
-    a: "No. Every new account gets a free credit good for 10 minutes of video processing (or the audio equivalent) as soon as you sign up, so you can try it before adding funds.",
+    q: 'What are AI agents?',
+    a: 'A chat assistant built from your own finished documents. You pick the documents it knows and the tools it can use, and it remembers earlier conversations. Agents are free while they are in testing.',
   },
   {
-    q: 'What happens to my file afterward?',
-    a: "Your documents and original files are stored privately in your account, encrypted at rest and visible only to you when signed in, until you delete them. Deleting a job removes its files.",
+    q: 'What is the agent workspace?',
+    a: 'A private, sandboxed workspace where an agent runs commands and works through files while you do something else. It is invite-only while we test: join the waitlist and we will email you when your place opens.',
   },
   {
-    q: 'What file types can I upload?',
-    a: 'Video: .mp4, .mov, .mkv, .webm, .avi, .m4v. Audio: .mp3, .wav, .m4a, .aac, .flac, .ogg, .wma. Or skip the upload entirely — paste a YouTube link, or just hit record and talk.',
+    q: 'What can I upload?',
+    a: 'Video (.mp4, .mov, .mkv, .webm, .avi, .m4v) or audio (.mp3, .wav, .m4a, .aac, .flac, .ogg, .wma). Or paste a YouTube link, or record live.',
   },
   {
-    q: 'How accurate is it?',
-    a: 'Quality depends on audio clarity and how much cross-talk there is. The best way to check for your own use case is to sign up and run a short clip using your free signup credit before trusting it for something longer.',
+    q: 'Is my content private?',
+    a: 'Your documents and files are stored privately in your account, encrypted at rest and visible only to you until you delete them. Deleting a job removes its files.',
   },
 ];
 ---
 
 <section class="faq" id="faq">
   <div class="container">
-    <p class="eyebrow">FAQ</p>
-    <h2>Questions people ask before trying it</h2>
+    <h2>Questions</h2>
 
     <div class="faq-list">
       {

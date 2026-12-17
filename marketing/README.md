@@ -9,7 +9,8 @@ the root `README.md` for how the pieces of the repo fit together.
 
 ```
 src/
-├── components/       -- Header, Footer, Hero, and each homepage section
+├── assets/screens/   -- homepage screenshots (webp), optimised by astro:assets; see "Screenshots"
+├── components/       -- Header, Footer, Hero, Outputs, ProductRows, Screenshot, pricing, FAQ, CTA
 │   └── SpotTheSlide/  -- the homepage reflex game (vanilla TS, no framework)
 ├── content/
 │   ├── blog/          -- *.mdx posts (see schema in content.config.ts)
@@ -64,3 +65,29 @@ a working search box.
 Netlify builds this directory specifically via the root `netlify.toml`'s `base = "marketing"` /
 `publish = "dist"` — nothing here needs its own Netlify config. `frontend/`'s Docker deploy is
 entirely separate and unaffected by anything in this directory.
+
+## Homepage shape
+
+Hero (one line, one button, the real document screen) → Outputs (four one-liners) → ProductRows
+(agents, meetings, workspace: short pitch beside a screenshot) → pricing (numbers live in
+`PricingTable.astro` only) → FAQ (five short answers) → final CTA → newsletter. Testimonials and
+Showcase stay mounted but hidden until real data exists. Keep new copy to a sentence or two per
+block; the screenshot does the explaining.
+
+## Screenshots
+
+The product screenshots in `src/assets/screens/` come from the real app running against a mocked
+API with invented demo data (no backend, no account, no real recording):
+
+```
+cd frontend && npm run dev            # http://localhost:3000
+cd marketing && npm run screenshots   # all four; or: -- --only agents,meetings  --theme dark
+```
+
+`scripts/screenshots/capture.mjs` holds the mock routes and the page list, `fixtures.mjs` the demo
+data (never put real names, recordings or documents in it). `<name>-dark.webp` is shown in dark mode
+when it exists (`Screenshot.astro`); otherwise the light image is used in both themes. Regenerate
+them whenever the app's look changes. `workspace.webp` is not produced here: it is a crop of the
+sandbox dashboard from the sibling dsh-cloud repo (`tests/ui/tour.mjs`, page `grid`, 1280 px,
+sandbox names changed to neutral ones), 1x resolution. Needs `playwright-core` (devDependency) and
+a Chromium build (`CHROMIUM_PATH`, or the Playwright cache).

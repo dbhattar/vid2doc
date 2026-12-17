@@ -9,30 +9,27 @@ const tiers = [
     label: 'Video',
     price: '$1.00',
     unit: '/hour',
-    body: 'Full pipeline — transcript, the right slides/diagrams pulled out, and a real composed document. Concise notes and study guides are the same price.',
+    body: 'Document, notes or study guide.',
   },
   {
     label: 'Research',
     price: '$2.00',
     unit: '/hour',
-    body: 'Deeper research — the topics in your video researched on the web, with a report that cites its sources.',
+    body: 'Researched on the web, with sources.',
   },
   {
     label: 'Audio',
     price: '$0.40',
     unit: '/hour',
-    body: 'Verbatim, speaker-tagged transcript only — from an upload or a live recording, priced the same either way.',
+    body: 'Speaker-tagged transcript only.',
   },
 ];
 ---
 
 <section class="pricing" id="pricing">
   <div class="container">
-    <p class="eyebrow">Pricing</p>
-    <h2>Simple, pay-as-you-go pricing</h2>
-    <p class="section-intro">
-      No subscriptions, no plans. Billed exactly proportional to length — pay only for what you convert.
-    </p>
+    <h2>Pay for what you convert</h2>
+    <p class="section-intro">No subscription. Billed in proportion to length.</p>
 
     <div class="credit-callout">
       <span class="credit-icon">
@@ -46,7 +43,7 @@ const tiers = [
           set:html={GIFT_ICON}
         />
       </span>
-      <p><strong>Sign up and get a free credit</strong> worth 10 minutes of video processing — no card required.</p>
+      <p><strong>Free credit</strong> for 10 minutes of video. No card.</p>
     </div>
 
     <div class="pricing-grid">
@@ -89,8 +86,8 @@ const tiers = [
     align-items: center;
     gap: 14px;
     max-width: fit-content;
-    margin: 0 0 36px;
-    padding: 14px 20px;
+    margin: 0 0 28px;
+    padding: 12px 18px;
     border-radius: var(--radius-lg);
     background: var(--secondary-soft);
   }
@@ -144,7 +141,7 @@ const tiers = [
   }
 
   .pricing-card {
-    padding: 32px 28px;
+    padding: 24px 24px;
     border: var(--border-width) solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--paper);
@@ -168,7 +165,7 @@ const tiers = [
   .pricing-amount {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 2.6rem;
+    font-size: 2.2rem;
     letter-spacing: -0.02em;
     margin: 0 0 14px;
   }
