@@ -70,3 +70,27 @@ cd marketing && npm install && npm run dev
   VPS" section for the full conceptual checklist (Postgres, Google OAuth
   origins, Stripe webhook registration, TLS/reverse proxy, etc.) that the
   Fabric tasks automate.
+
+## Security scan (manual)
+
+`.github/workflows/pentest.yml` ("Security scan (ARTEX)") runs only when started
+by hand from the Actions tab. It asks the dsh-cloud server, over one SSH key that
+can run a single command, to scan the one host configured in that server's own
+`.env` with ARTEX, waits for the result (up to about 35 minutes), and opens one
+issue per new finding in this repository (labels `pentest` and `severity:*`;
+a finding that already has an open issue is not filed twice). Nothing in this
+repository chooses the target. It refuses to open issues in a public repository.
+
+One-time setup:
+
+1. On the dsh-cloud server, authorise a new key for the scan only:
+   `sudo scripts/vps/setup.sh --only pentest --pentest-key-file KEY.pub`, then
+   set `PENTEST_ACCOUNT_EMAIL` and `PENTEST_TARGET_HOST` in its `.env` (the
+   account must already have an ARTEX sandbox).
+2. In this repository create the Environment `pentest` with the secret
+   `PENTEST_SSH_KEY` (the private half) and the variables `PENTEST_HOST`,
+   `PENTEST_USER` and `PENTEST_KNOWN_HOSTS` (the server's host key line, checked
+   against the fingerprint `setup.sh` prints). Add required reviewers there if
+   each run should be approved.
+
+The design and its limits are in dsh-cloud's `docs/design-pentest-auto-trigger.md`.
