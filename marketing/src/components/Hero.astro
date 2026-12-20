@@ -6,20 +6,20 @@ import Screenshot from './Screenshot.astro';
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1 data-reveal>Turn video into <em>documents.</em></h1>
+      <h1 data-reveal>A private workspace for your <em>AI agents.</em></h1>
       <p class="hero-sub" data-reveal style="--reveal-delay: 80ms">
-        Upload a recording and get an organized document back, with the right slides and diagrams in place.
+        Give each job its own sandbox. An agent runs commands and works through files while you do something else.
       </p>
       <div class="hero-actions" data-reveal style="--reveal-delay: 140ms">
-        <a href="https://app.framewrite.cc/login" class="btn-primary">Get started free &rarr;</a>
-        <a href="#pricing" class="btn-secondary">See pricing</a>
+        <a href="https://workspace.framewrite.cc/gw/waitlist" class="btn-primary">Join the waitlist &rarr;</a>
+        <a href="#features" class="btn-secondary">See what else it does</a>
       </div>
-      <p class="hero-note" data-reveal style="--reveal-delay: 180ms">Free credit for 10 minutes of video. No card.</p>
+      <p class="hero-note" data-reveal style="--reveal-delay: 180ms">Invite only while we test. We will email you when your place opens.</p>
     </div>
     <div class="hero-shot" data-reveal style="--reveal-delay: 120ms">
       <Screenshot
-        name="document"
-        alt="A finished document in Framewrite: a titled summary, headings and a chart pulled from the video"
+        name="workspace"
+        alt="The Framewrite Workspace dashboard with four sandboxes, one in use"
         sizes="(min-width: 900px) 520px, 92vw"
         loading="eager"
       />
@@ -92,26 +92,7 @@ import Screenshot from './Screenshot.astro';
     color: var(--ink-soft);
   }
 
-  /* The document screenshot is tall: show its first screenful and fade out. */
   .hero-shot {
     position: relative;
-    max-height: 560px;
-    overflow: hidden;
-    border-radius: var(--radius-lg);
-  }
-
-  .hero-shot::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 90px;
-    pointer-events: none;
-    background: linear-gradient(to bottom, transparent, var(--paper));
-  }
-
-  @media (max-width: 900px) {
-    .hero-shot {
-      max-height: 420px;
-    }
   }
 </style>

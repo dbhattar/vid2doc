@@ -1,8 +1,17 @@
 ---
 import Screenshot from './Screenshot.astro';
 
-// What you can do with finished documents. Each row: a short pitch beside the real screen.
+// What else Framewrite does. The workspace is the hero, so it has no row here. Each row: a short pitch beside the real screen.
 const rows = [
+  {
+    id: 'documents',
+    kicker: 'Video to documents',
+    title: 'Turn a recording into a document.',
+    body: 'Upload a video and get an organized document back, with the right slides and diagrams in place. Or choose concise notes, a study guide or a research report.',
+    shot: 'document',
+    alt: 'A finished document in Framewrite: a titled summary, headings and a chart pulled from the video',
+    link: { href: 'https://app.framewrite.cc/login', text: 'Try it free' },
+  },
   {
     id: 'agents',
     kicker: 'AI agents',
@@ -20,15 +29,6 @@ const rows = [
     shot: 'meetings',
     alt: 'A list of scheduled and captured meetings with a button to view the notes',
     link: { href: 'https://app.framewrite.cc/login', text: 'Try meetings' },
-  },
-  {
-    id: 'workspace',
-    kicker: 'Workspace · invite only',
-    title: 'A private workspace for longer jobs.',
-    body: 'A sandboxed place where an agent runs commands and works through files while you do something else.',
-    shot: 'workspace',
-    alt: 'The Framewrite Workspace dashboard with four sandboxes, one in use',
-    link: { href: 'https://workspace.framewrite.cc/gw/waitlist', text: 'Join the waitlist' },
   },
 ];
 ---
