@@ -1,0 +1,83 @@
+---
+title: "How We Security-Test Framewrite With One Click"
+description: "A plain-language tour of our on-demand security scan: an AI tester probes our staging site, and every real finding shows up as a GitHub issue."
+publishDate: 2026-12-20
+author: "Framewrite"
+tags: ["security", "engineering", "automation"]
+draft: false
+---
+
+Every few weeks, someone on our team clicks a button. About half an hour later, a short list of possible security problems appears in our issue tracker, each one ready to be looked at and fixed. Nobody had to set up a test environment, copy a password, or read a long report.
+
+This post explains how that button works, why we built it the way we did, and what it can't do.
+
+## The short version
+
+1. We click **Run workflow** on GitHub.
+2. An AI security tester examines a private copy of Framewrite, never the real one.
+3. Anything it finds becomes a GitHub issue, once, with a severity label.
+
+That's it. The rest of this post is about why each step is shaped the way it is.
+
+## Why not just run a scanner?
+
+Traditional scanners check for known patterns: an outdated library here, a missing header there. They're useful, but they don't *think*. A person doing a security review tries things, notices something odd, and follows it up. We wanted something closer to that, so we use an AI tester that can explore a site, form a guess, and check whether the guess is right.
+
+An AI tester that can poke at websites is also something you want to keep on a very short leash. Most of our design is about that leash.
+
+## The button
+
+The scan starts from a GitHub workflow that can only be run by hand. There's no schedule and no trigger from code changes. A person decides when it runs, and GitHub records who.
+
+The workflow doesn't contain the scan itself. Its only job is to knock on the door of a separate, locked-down machine and wait for the answer.
+
+## The door only opens one way
+
+The workflow connects to that machine with a key that can do exactly one thing: say the word "pentest". It can't open a shell, copy files, or run any other command. If someone stole the key, all they could do is start a scan of our own staging site.
+
+Two details matter here:
+
+- **The caller can't choose the target.** Which site gets tested, and which account runs the test, are settings stored on the machine. The workflow sends no address at all. There is nothing to tamper with.
+- **The machine's identity is pinned.** The workflow checks it's talking to the right server before it sends anything.
+
+## The tester works in a sandbox
+
+On the other side of the door, the AI tester runs inside its own sealed box. It has its own storage and its own limits, and it can't see anyone else's data.
+
+Its network access is the most important restriction. The box can't reach the internet freely. It goes through a filter that lists the sites it may contact, and the list is short: the one staging site we want tested, and nothing else. If the tester tries to wander off, say by following a link to some other company's website, the filter says no.
+
+We don't rely on the tester behaving. We rely on the filter.
+
+## It asks before it touches anything
+
+Even inside the allowed site, the tester works on a "ask first" basis. When it wants to send a request, the request waits for approval. Approval is automatic, but only for the one site we've allowed. Anything else stays blocked and is noted.
+
+This sounds fussy, but it caught a real problem during our own testing: the tester couldn't resolve the staging site's name from inside its box, so it stalled and politely asked a human what to do. We fixed that by giving the box the address directly, which is a good example of what we mean by a short leash. The tester asked for help instead of improvising.
+
+## Turning findings into issues
+
+When the scan finishes, the raw results go through a cleanup step before anyone sees them. This is the part we're proudest of, because AI output is messy and we don't want that mess in our issue tracker.
+
+The cleanup does four things:
+
+- **Keeps a fixed shape.** Every finding is reduced to the same few fields: a title, a severity, a category, and whether it was verified. Anything extra is dropped.
+- **Removes secrets.** If the tester happened to see a password or a token while testing, it's blanked out before it goes anywhere.
+- **Flags anything unusual.** If a finding mentions a site other than our staging site, we keep it, but mark it so a person looks at it first.
+- **Avoids duplicates.** Each finding gets a fingerprint. If an open issue with the same fingerprint already exists, we don't file another.
+
+Then, for each new finding, the workflow opens one GitHub issue with a severity label. If the scan doesn't finish properly, for example because it ran out of time, the run turns red so nobody mistakes a half-finished scan for a clean bill of health.
+
+## What it can't do
+
+We'd rather be honest about the limits:
+
+- **It tests staging, never production.** That's deliberate. A tool that attacks real systems has no business being one click away.
+- **Findings are leads, not verdicts.** Some will turn out to be harmless, and some real problems will be missed. Each issue needs a person to look at it.
+- **It's slower than a scanner.** A run takes up to about half an hour, and it can be held up if the AI model it uses is busy.
+- **It doesn't replace a human review.** It's one more layer, and a cheap one to run often.
+
+## What we learned
+
+The most useful lesson was that the boring parts matter most. The AI model is the interesting piece, but the value comes from the things around it: a key that opens one door, a target nobody can change, a network filter that holds when the tester doesn't, and a cleanup step that keeps the output trustworthy.
+
+If you're thinking about pointing an AI at your own systems, start with the leash. Work out what it must never be able to do, make that impossible rather than discouraged, and only then let it explore.
