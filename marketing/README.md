@@ -68,8 +68,9 @@ entirely separate and unaffected by anything in this directory.
 
 ## Homepage shape
 
-Hero (one line, one button, the real document screen) → Outputs (four one-liners) → ProductRows
-(agents, meetings, workspace: short pitch beside a screenshot) → pricing (numbers live in
+Hero (workspace first: one line, one button to the waitlist, the real sandbox dashboard) → four
+one-liners on what the workspace gives you (`Outputs.astro`) → ProductRows (video to
+documents, agents, meetings: short pitch beside a screenshot) → pricing (numbers live in
 `PricingTable.astro` only) → FAQ (five short answers) → final CTA → newsletter. Testimonials and
 Showcase stay mounted but hidden until real data exists. Keep new copy to a sentence or two per
 block; the screenshot does the explaining.
