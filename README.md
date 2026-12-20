@@ -87,10 +87,11 @@ One-time setup:
    `sudo scripts/vps/setup.sh --only pentest --pentest-key-file KEY.pub`, then
    set `PENTEST_ACCOUNT_EMAIL` and `PENTEST_TARGET_HOST` in its `.env` (the
    account must already have an ARTEX sandbox).
-2. In this repository create the Environment `pentest` with the secret
-   `PENTEST_SSH_KEY` (the private half) and the variables `PENTEST_HOST`,
-   `PENTEST_USER` and `PENTEST_KNOWN_HOSTS` (the server's host key line, checked
-   against the fingerprint `setup.sh` prints). Add required reviewers there if
-   each run should be approved.
+2. In this repository create the Environment `pentest` with four secrets:
+   `PENTEST_SSH_KEY` (the private half), `PENTEST_HOST`, `PENTEST_USER` and
+   `PENTEST_KNOWN_HOSTS` (the server's host key line, checked against the
+   fingerprint `setup.sh` prints). All four are secrets, so the host name is
+   masked in the logs. Add required reviewers there if each run should be
+   approved.
 
 The design and its limits are in dsh-cloud's `docs/design-pentest-auto-trigger.md`.
