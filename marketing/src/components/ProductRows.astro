@@ -1,8 +1,11 @@
 ---
 import Screenshot from './Screenshot.astro';
 
+interface Row { id: string; kicker: string; title: string; body: string; shot: string; alt: string; link?: { href: string; text: string } }
+interface Props { rows?: Row[] }
+
 // What else Framewrite does. The workspace is the hero, so it has no row here. Each row: a short pitch beside the real screen.
-const rows = [
+const defaults: Row[] = [
   {
     id: 'documents',
     kicker: 'Video to documents',
@@ -31,6 +34,7 @@ const rows = [
     link: { href: 'https://app.framewrite.cc/login', text: 'Try meetings' },
   },
 ];
+const { rows = defaults } = Astro.props;
 ---
 
 <section class="rows" id="features">
@@ -42,9 +46,11 @@ const rows = [
             <p class="eyebrow">{r.kicker}</p>
             <h2>{r.title}</h2>
             <p class="row-body">{r.body}</p>
-            <a href={r.link.href} class="row-link">
-              {r.link.text} &rarr;
-            </a>
+            {r.link && (
+              <a href={r.link.href} class="row-link">
+                {r.link.text} &rarr;
+              </a>
+            )}
           </div>
           <Screenshot name={r.shot} alt={r.alt} />
         </article>

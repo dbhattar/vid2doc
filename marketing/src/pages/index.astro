@@ -2,35 +2,34 @@
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Hero from '../components/Hero.astro';
 import Reveal from '../components/Reveal.astro';
-import Testimonials from '../components/Testimonials/Testimonials.astro';
 import Outputs from '../components/Outputs.astro';
 import ProductRows from '../components/ProductRows.astro';
-import Showcase from '../components/Showcase/Showcase.astro';
-import PricingTable from '../components/PricingTable.astro';
+import ScanSteps from '../components/ScanSteps.astro';
+import ScanSafety from '../components/ScanSafety.astro';
 import FAQ from '../components/FAQ.astro';
 import FinalCta from '../components/FinalCta.astro';
 import Newsletter from '../components/Newsletter/Newsletter.astro';
+import { WAITLIST, facts, faqs, hero, limits, rows, steps } from '../data/scan-home';
 ---
 
 <MarketingLayout
-  title="Framewrite — A private workspace for your AI agents."
-  description="Framewrite gives each job its own private sandbox where an AI agent runs commands and works through files. Also turns video into documents."
+  title="Framewrite — Security scans for the sites you own."
+  description="Verify your domain, run an AI-driven security scan, and get a report of what it found with the evidence. Invite only while we test."
   path="/"
 >
-  <Hero />
-  <Outputs />
-  {/* Not wrapped in Reveal -- this section is `hidden` until client-side JS
-      confirms there's at least one real testimonial (see testimonials.ts),
-      and a hidden element never intersects the scroll observer that would
-      otherwise fade it in. */}
-  <Testimonials />
-  {/* Same "hidden until real data confirms it" reasoning as Testimonials
-      above -- see Showcase.astro/showcase.ts. */}
-  <Showcase />
-  <Reveal><ProductRows /></Reveal>
-  <Reveal><PricingTable /></Reveal>
-  <Reveal><FAQ /></Reveal>
-  {/* EnterpriseCta unmounted for now, not deleted -- add back if there's enterprise traction. */}
-  <Reveal><FinalCta /></Reveal>
+  <Hero {...hero} />
+  <Outputs items={facts} label="What the scan gives you" />
+  <Reveal><ProductRows rows={rows} /></Reveal>
+  <Reveal><ScanSteps steps={steps} /></Reveal>
+  <Reveal><ScanSafety items={limits} /></Reveal>
+  <Reveal><FAQ items={faqs} /></Reveal>
+  <Reveal>
+    <FinalCta
+      title="Scan your own site."
+      sub="Invite only while we test. Join the waitlist and we will email you when your place opens."
+      href={WAITLIST}
+      button="Join the waitlist"
+    />
+  </Reveal>
   <Reveal><Newsletter /></Reveal>
 </MarketingLayout>

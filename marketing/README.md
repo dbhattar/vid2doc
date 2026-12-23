@@ -10,7 +10,8 @@ the root `README.md` for how the pieces of the repo fit together.
 ```
 src/
 ├── assets/screens/   -- homepage screenshots (webp), optimised by astro:assets; see "Screenshots"
-├── components/       -- Header, Footer, Hero, Outputs, ProductRows, Screenshot, pricing, FAQ, CTA
+├── components/       -- Header, Footer, Hero, Outputs, ProductRows, ScanSteps, ScanSafety, Screenshot, pricing, FAQ, CTA
+├── data/             -- scan-home.ts: the words of the homepage
 │   └── SpotTheSlide/  -- the homepage reflex game (vanilla TS, no framework)
 ├── content/
 │   ├── blog/          -- *.mdx posts (see schema in content.config.ts)
@@ -18,7 +19,8 @@ src/
 │                          is what makes the collection route under /docs -- see below)
 ├── layouts/           -- BaseLayout (head/meta/analytics), MarketingLayout, BlogPostLayout
 ├── pages/
-│   ├── index.astro    -- homepage
+│   ├── index.astro    -- homepage (security scans)
+│   ├── workspace.astro -- workspace, video and agents (the former homepage)
 │   └── blog/          -- listing, post template, rss.xml
 ├── scripts/reveal.ts   -- shared scroll-reveal IntersectionObserver
 └── styles/
@@ -66,14 +68,11 @@ Netlify builds this directory specifically via the root `netlify.toml`'s `base =
 `publish = "dist"` — nothing here needs its own Netlify config. `frontend/`'s Docker deploy is
 entirely separate and unaffected by anything in this directory.
 
-## Homepage shape
+## Pages
 
-Hero (workspace first: one line, one button to the waitlist, the real sandbox dashboard) → four
-one-liners on what the workspace gives you (`Outputs.astro`) → ProductRows (video to
-documents, agents, meetings: short pitch beside a screenshot) → pricing (numbers live in
-`PricingTable.astro` only) → FAQ (five short answers) → final CTA → newsletter. Testimonials and
-Showcase stay mounted but hidden until real data exists. Keep new copy to a sentence or two per
-block; the screenshot does the explaining.
+- **`/` (the homepage) is the security-scan service.** Hero (one line, one button to the waitlist, the scan overview) → four one-liners (`Outputs.astro`) → five feature rows with screenshots (`ProductRows.astro`: domains, customize, progress, results, evidence) → how it works (`ScanSteps.astro`) → careful by design and its limits (`ScanSafety.astro`) → FAQ → final CTA → newsletter. All of its words are in `src/data/scan-home.ts`; what it says must match what the scan app does today (dsh-cloud's `docs/design-scan-ui.md` lists what is built and what is not). There is no price on it because there is none yet. Not built, so not promised as available: signing in to the scanned site, an email when a scan finishes.
+- **`/workspace` is the former homepage**: the private agent workspace, video to documents, agents, meetings, pricing and the FAQ for those. Its copy is still in the components' defaults and in `src/pages/workspace.astro`. The header shows a different menu there (the video app's Log in and Get started, Pricing, Showcase, API), and the footer links to `/workspace`, `/showcase` and `/docs`.
+- The shared components (`Hero`, `Outputs`, `ProductRows`, `FAQ`, `FinalCta`) take their content as props; the defaults are the workspace page's.
 
 ## Screenshots
 
@@ -88,7 +87,7 @@ cd marketing && npm run screenshots   # all four; or: -- --only agents,meetings 
 `scripts/screenshots/capture.mjs` holds the mock routes and the page list, `fixtures.mjs` the demo
 data (never put real names, recordings or documents in it). `<name>-dark.webp` is shown in dark mode
 when it exists (`Screenshot.astro`); otherwise the light image is used in both themes. Regenerate
-them whenever the app's look changes. `workspace.webp` is not produced here: it is a crop of the
+them whenever the app's look changes. The `scan-*.webp` files (the homepage) are not produced here either: they come from the sibling dsh-cloud repo, `node tests/ui/scan-tour.mjs OUTDIR` (an in-process gateway with invented demo data, 1280 px, light and dark), converted by `node scripts/scan-shots.mjs OUTDIR`. Regenerate them when the scan app's look changes. `workspace.webp` is not produced here: it is a crop of the
 sandbox dashboard from the sibling dsh-cloud repo (`tests/ui/tour.mjs`, page `grid`, 1280 px,
 sandbox names changed to neutral ones), 1x resolution. Needs `playwright-core` (devDependency) and
 a Chromium build (`CHROMIUM_PATH`, or the Playwright cache).

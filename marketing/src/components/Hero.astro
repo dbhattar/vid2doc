@@ -1,25 +1,43 @@
 ---
 import Screenshot from './Screenshot.astro';
+
+// The homepage hero. The defaults are the workspace page's; the security-scan homepage passes its own.
+interface Props {
+  title?: string;
+  emphasis?: string;
+  sub?: string;
+  primary?: { href: string; text: string };
+  secondary?: { href: string; text: string };
+  note?: string;
+  shot?: { name: string; alt: string };
+}
+const {
+  title = 'A private workspace for your',
+  emphasis = 'AI agents.',
+  sub = 'Give each job its own sandbox. An agent runs commands and works through files while you do something else.',
+  primary = { href: 'https://workspace.framewrite.cc/gw/waitlist', text: 'Join the waitlist' },
+  secondary = { href: '#features', text: 'See what else it does' },
+  note = 'Invite only while we test. We will email you when your place opens.',
+  shot = { name: 'workspace', alt: 'The Framewrite Workspace dashboard with four sandboxes, one in use' },
+} = Astro.props;
 ---
 
 <section class="hero">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1 data-reveal>A private workspace for your <em>AI agents.</em></h1>
-      <p class="hero-sub" data-reveal style="--reveal-delay: 80ms">
-        Give each job its own sandbox. An agent runs commands and works through files while you do something else.
-      </p>
+      <h1 data-reveal>{title} <em>{emphasis}</em></h1>
+      <p class="hero-sub" data-reveal style="--reveal-delay: 80ms">{sub}</p>
       <div class="hero-actions" data-reveal style="--reveal-delay: 140ms">
-        <a href="https://workspace.framewrite.cc/gw/waitlist" class="btn-primary">Join the waitlist &rarr;</a>
-        <a href="#features" class="btn-secondary">See what else it does</a>
+        <a href={primary.href} class="btn-primary">{primary.text} &rarr;</a>
+        <a href={secondary.href} class="btn-secondary">{secondary.text}</a>
       </div>
-      <p class="hero-note" data-reveal style="--reveal-delay: 180ms">Invite only while we test. We will email you when your place opens.</p>
+      <p class="hero-note" data-reveal style="--reveal-delay: 180ms">{note}</p>
     </div>
     <div class="hero-shot" data-reveal style="--reveal-delay: 120ms">
       <Screenshot
-        name="workspace"
-        alt="The Framewrite Workspace dashboard with four sandboxes, one in use"
+        name={shot.name}
+        alt={shot.alt}
         sizes="(min-width: 900px) 520px, 92vw"
         loading="eager"
       />
