@@ -1,5 +1,9 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import { LOGIN, WAITLIST } from '../data/scan-home';
+
+// The homepage is the security-scan service; the workspace, video and agents pages live under /workspace and keep their own menu and sign-in.
+const onWorkspace = Astro.url.pathname === '/workspace' || Astro.url.pathname.startsWith('/workspace/');
 ---
 
 <header class="masthead">
@@ -8,13 +12,29 @@ import ThemeToggle from './ThemeToggle.astro';
       <b>FW</b> / FRAMEWRITE
     </a>
     <nav class="site-nav">
-      <a href="/#features">Features</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/showcase">Showcase</a>
-      <a href="/docs">API</a>
-      <a href="/blog">Blog</a>
-      <a href="https://app.framewrite.cc/login">Log in</a>
-      <a href="https://app.framewrite.cc/login" class="btn-nav">Get started</a>
+      {
+        onWorkspace ? (
+          <>
+            <a href="/">Security scans</a>
+            <a href="/workspace#features">Features</a>
+            <a href="/workspace#pricing">Pricing</a>
+            <a href="/showcase">Showcase</a>
+            <a href="/docs">API</a>
+            <a href="/blog">Blog</a>
+            <a href="https://app.framewrite.cc/login">Log in</a>
+            <a href="https://app.framewrite.cc/login" class="btn-nav">Get started</a>
+          </>
+        ) : (
+          <>
+            <a href="/#features">Features</a>
+            <a href="/#how">How it works</a>
+            <a href="/blog">Blog</a>
+            <a href="/workspace">Workspace &amp; video</a>
+            <a href={LOGIN}>Log in</a>
+            <a href={WAITLIST} class="btn-nav">Join the waitlist</a>
+          </>
+        )
+      }
       <ThemeToggle />
     </nav>
   </div>

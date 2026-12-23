@@ -1,0 +1,77 @@
+---
+// "Built to stay inside the lines": what contains the scanner, and what the scan cannot promise. Links to the longer write-up.
+interface Props { items: { title: string; body: string }[] }
+const { items } = Astro.props;
+---
+
+<section class="safety" id="safety">
+  <div class="container">
+    <p class="eyebrow">Careful by design</p>
+    <h2>An AI tester on a short leash.</h2>
+    <ul>
+      {
+        items.map((i) => (
+          <li>
+            <h3>{i.title}</h3>
+            <p>{i.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="more" href="/blog/how-we-security-test-framewrite-with-one-click">How we use the same scanner on ourselves &rarr;</a>
+  </div>
+</section>
+
+<style>
+  .safety {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  h2 {
+    font-size: var(--step-3);
+    margin: 10px 0 32px;
+    line-height: 1.1;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 48px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: 920px;
+  }
+
+  @media (max-width: 700px) {
+    ul {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    margin: 0 0 6px;
+  }
+
+  li p {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .more {
+    display: inline-block;
+    margin-top: 32px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .more:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

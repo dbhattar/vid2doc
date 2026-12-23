@@ -1,5 +1,6 @@
 ---
-const faqs = [
+interface Props { items?: { q: string; a: string }[] }
+const defaults = [
   {
     q: 'What is the agent workspace?',
     a: 'A private, sandboxed workspace where an agent runs commands and works through files while you do something else. It is invite-only while we test: join the waitlist and we will email you when your place opens.',
@@ -21,6 +22,7 @@ const faqs = [
     a: 'Your documents and files are stored privately in your account, encrypted at rest and visible only to you until you delete them. Deleting a job removes its files.',
   },
 ];
+const { items: faqs = defaults } = Astro.props;
 ---
 
 <section class="faq" id="faq">

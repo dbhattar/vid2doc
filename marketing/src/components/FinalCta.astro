@@ -1,12 +1,19 @@
 ---
+interface Props { title?: string; sub?: string; href?: string; button?: string }
+const {
+  title = 'Get a workspace of your own.',
+  sub = 'Invite only while we test. Join the waitlist and we will email you when your place opens.',
+  href = 'https://workspace.framewrite.cc/gw/waitlist',
+  button = 'Join the waitlist',
+} = Astro.props;
 ---
 
 <section class="final-cta" id="signup">
   <div class="final-cta-glow" aria-hidden="true"></div>
   <div class="container final-cta-inner">
-    <h2>Get a workspace of your own.</h2>
-    <p class="final-cta-sub">Invite only while we test. Join the waitlist and we will email you when your place opens.</p>
-    <a href="https://workspace.framewrite.cc/gw/waitlist" class="final-cta-button">Join the waitlist &#8594;</a>
+    <h2>{title}</h2>
+    <p class="final-cta-sub">{sub}</p>
+    <a href={href} class="final-cta-button">{button} &#8594;</a>
   </div>
 </section>
 

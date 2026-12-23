@@ -1,0 +1,89 @@
+---
+// "How it works": the four steps from a domain to a report, numbered.
+interface Props { steps: { title: string; body: string }[] }
+const { steps } = Astro.props;
+---
+
+<section class="how" id="how">
+  <div class="container">
+    <p class="eyebrow">How it works</p>
+    <h2>From a domain to a report in four steps.</h2>
+    <ol>
+      {
+        steps.map((s, i) => (
+          <li>
+            <span class="no" aria-hidden="true">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .how {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  h2 {
+    font-size: var(--step-3);
+    margin: 10px 0 36px;
+    line-height: 1.1;
+    max-width: 22ch;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 900px) {
+    ol {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    ol {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+  }
+
+  li {
+    padding-top: 16px;
+    border-top: 2px solid var(--accent);
+  }
+
+  .no {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    margin: 0 0 6px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+</style>

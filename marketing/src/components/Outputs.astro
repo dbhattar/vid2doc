@@ -1,14 +1,19 @@
 ---
-// One line per thing the workspace gives you.
-const outputs = [
+// One line per thing the workspace gives you (the default); other pages pass their own.
+interface Props {
+  items?: { title: string; body: string }[];
+  label?: string;
+}
+const defaults = [
   { title: 'A sandbox per job', body: 'Create one for each project and give it a name.' },
   { title: 'Real work, not just chat', body: 'The agent runs commands and works through files.' },
   { title: 'Private and contained', body: 'Each sandbox is walled off, with web access through a filter.' },
   { title: 'Stop and pick up later', body: 'Idle sandboxes stop. Your files are still there when you return.' },
 ];
+const { items: outputs = defaults, label = 'What the workspace gives you' } = Astro.props;
 ---
 
-<section class="outputs" aria-label="What the workspace gives you">
+<section class="outputs" aria-label={label}>
   <div class="container">
     <ul>
       {
