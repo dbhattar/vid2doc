@@ -1,13 +1,13 @@
 ---
 // "How it works": the four steps from a domain to a report, numbered.
-interface Props { steps: { title: string; body: string }[] }
-const { steps } = Astro.props;
+interface Props { steps: { title: string; body: string }[]; title?: string }
+const { steps, title = 'From a domain to a report in four steps.' } = Astro.props;
 ---
 
 <section class="how" id="how">
   <div class="container">
     <p class="eyebrow">How it works</p>
-    <h2>From a domain to a report in four steps.</h2>
+    <h2>{title}</h2>
     <ol>
       {
         steps.map((s, i) => (

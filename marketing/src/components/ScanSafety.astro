@@ -1,13 +1,17 @@
 ---
 // "Built to stay inside the lines": what contains the scanner, and what the scan cannot promise. Links to the longer write-up.
-interface Props { items: { title: string; body: string }[] }
-const { items } = Astro.props;
+interface Props { items: { title: string; body: string }[]; title?: string; more?: { href: string; text: string } | null }
+const {
+  items,
+  title = 'An AI tester on a short leash.',
+  more = { href: '/blog/how-we-security-test-framewrite-with-one-click', text: 'How we use the same scanner on ourselves' },
+} = Astro.props;
 ---
 
 <section class="safety" id="safety">
   <div class="container">
     <p class="eyebrow">Careful by design</p>
-    <h2>An AI tester on a short leash.</h2>
+    <h2>{title}</h2>
     <ul>
       {
         items.map((i) => (
@@ -18,7 +22,7 @@ const { items } = Astro.props;
         ))
       }
     </ul>
-    <a class="more" href="/blog/how-we-security-test-framewrite-with-one-click">How we use the same scanner on ourselves &rarr;</a>
+    {more && <a class="more" href={more.href}>{more.text} &rarr;</a>}
   </div>
 </section>
 

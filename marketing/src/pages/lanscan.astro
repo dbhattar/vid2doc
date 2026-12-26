@@ -1,0 +1,35 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import Hero from '../components/Hero.astro';
+import Reveal from '../components/Reveal.astro';
+import Outputs from '../components/Outputs.astro';
+import ProductRows from '../components/ProductRows.astro';
+import ScanSteps from '../components/ScanSteps.astro';
+import ScanSafety from '../components/ScanSafety.astro';
+import FAQ from '../components/FAQ.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Newsletter from '../components/Newsletter/Newsletter.astro';
+import { REPO, facts, faqs, hero, limits, rows, steps } from '../data/lanscan';
+---
+
+<MarketingLayout
+  title="lanscan — Scan your own network for weaknesses, with your own AI key."
+  description="Open-source scanner for your home or office network. Runs an AI penetration-testing scan in a local container, shows the devices it finds on a live map, and explains each finding and its fix."
+  path="/lanscan"
+>
+  <Hero {...hero} />
+  <Outputs items={facts} label="What lanscan gives you" />
+  <Reveal><ProductRows rows={rows} /></Reveal>
+  <Reveal><ScanSteps steps={steps} title="From a network address to a report in four steps." /></Reveal>
+  <Reveal><ScanSafety items={limits} title="Local, and honest about its limits." more={{ href: `${REPO}/blob/main/docs/ui.md`, text: 'What the interface protects, and what is not verified' }} /></Reveal>
+  <Reveal><FAQ items={faqs} /></Reveal>
+  <Reveal>
+    <FinalCta
+      title="Scan your own network."
+      sub="Free and open source under the MIT licence. Clone it, build the scanner image once, and run it with your own key."
+      href={REPO}
+      button="Get lanscan on GitHub"
+    />
+  </Reveal>
+  <Reveal><Newsletter /></Reveal>
+</MarketingLayout>
