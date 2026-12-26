@@ -11,7 +11,7 @@ the root `README.md` for how the pieces of the repo fit together.
 src/
 ├── assets/screens/   -- homepage screenshots (webp), optimised by astro:assets; see "Screenshots"
 ├── components/       -- Header, Footer, Hero, Outputs, ProductRows, ScanSteps, ScanSafety, Screenshot, pricing, FAQ, CTA
-├── data/             -- scan-home.ts: the words of the homepage
+├── data/             -- scan-home.ts: the words of the homepage; lanscan.ts: the words of /lanscan
 │   └── SpotTheSlide/  -- the homepage reflex game (vanilla TS, no framework)
 ├── content/
 │   ├── blog/          -- *.mdx posts (see schema in content.config.ts)
@@ -21,6 +21,7 @@ src/
 ├── pages/
 │   ├── index.astro    -- homepage (security scans)
 │   ├── workspace.astro -- workspace, video and agents (the former homepage)
+│   ├── lanscan.astro  -- the open-source LAN scanner
 │   └── blog/          -- listing, post template, rss.xml
 ├── scripts/reveal.ts   -- shared scroll-reveal IntersectionObserver
 └── styles/
@@ -70,9 +71,10 @@ entirely separate and unaffected by anything in this directory.
 
 ## Pages
 
-- **`/` (the homepage) is the security-scan service.** Hero (one line, one button to the waitlist, the scan overview) → four one-liners (`Outputs.astro`) → five feature rows with screenshots (`ProductRows.astro`: domains, customize, progress, results, evidence) → how it works (`ScanSteps.astro`) → careful by design and its limits (`ScanSafety.astro`) → FAQ → final CTA → newsletter. All of its words are in `src/data/scan-home.ts`; what it says must match what the scan app does today (dsh-cloud's `docs/design-scan-ui.md` lists what is built and what is not). There is no price on it because there is none yet. Not built, so not promised as available: signing in to the scanned site, an email when a scan finishes.
+- **`/` (the homepage) is the security-scan service.** Hero (one line, one button to the waitlist, the scan overview) → four one-liners (`Outputs.astro`) → five feature rows with screenshots (`ProductRows.astro`: domains, customize, progress, results, evidence) → how it works (`ScanSteps.astro`) → careful by design and its limits (`ScanSafety.astro`) → FAQ → final CTA → newsletter. All of its words are in `src/data/scan-home.ts` (the hero's `aside` line links to `/lanscan`, the local network scanner); what it says must match what the scan app does today (dsh-cloud's `docs/design-scan-ui.md` lists what is built and what is not). There is no price on it because there is none yet. Not built, so not promised as available: signing in to the scanned site, an email when a scan finishes.
 - **`/workspace` is the former homepage**: the private agent workspace, video to documents, agents, meetings, pricing and the FAQ for those. Its copy is still in the components' defaults and in `src/pages/workspace.astro`. The header shows a different menu there (the video app's Log in and Get started, Pricing, Showcase, API), and the footer links to `/workspace`, `/showcase` and `/docs`.
-- The shared components (`Hero`, `Outputs`, `ProductRows`, `FAQ`, `FinalCta`) take their content as props; the defaults are the workspace page's.
+- **`/lanscan` is the open-source network scanner** ([github.com/dbhattar/lanscan](https://github.com/dbhattar/lanscan), MIT). It reuses the homepage components with its own words in `src/data/lanscan.ts` (`REPO` is the one place the repository address is set). The header shows its own menu there, ending in a GitHub button, and the footer links to it. What it says must match the lanscan README and its `docs/ui.md`, which list what is verified; today a full live scan through its web interface, Firefox, Safari and phone screens are not, and the page says so. There is no hosted version, so it has no waitlist button.
+- The shared components (`Hero`, `Outputs`, `ProductRows`, `ScanSteps`, `ScanSafety`, `FAQ`, `FinalCta`) take their content as props; the defaults are the workspace page's (`ScanSteps` and `ScanSafety` default to the security-scan homepage's heading, and `ScanSafety`'s `more` link can be replaced or set to `null`).
 
 ## Screenshots
 
@@ -87,7 +89,7 @@ cd marketing && npm run screenshots   # all four; or: -- --only agents,meetings 
 `scripts/screenshots/capture.mjs` holds the mock routes and the page list, `fixtures.mjs` the demo
 data (never put real names, recordings or documents in it). `<name>-dark.webp` is shown in dark mode
 when it exists (`Screenshot.astro`); otherwise the light image is used in both themes. Regenerate
-them whenever the app's look changes. The `scan-*.webp` files (the homepage) are not produced here either: they come from the sibling dsh-cloud repo, `node tests/ui/scan-tour.mjs OUTDIR` (an in-process gateway with invented demo data, 1280 px, light and dark), converted by `node scripts/scan-shots.mjs OUTDIR`. Regenerate them when the scan app's look changes. `workspace.webp` is not produced here: it is a crop of the
+them whenever the app's look changes. The `scan-*.webp` files (the homepage) are not produced here either: they come from the sibling dsh-cloud repo, `node tests/ui/scan-tour.mjs OUTDIR` (an in-process gateway with invented demo data, 1280 px, light and dark), converted by `node scripts/scan-shots.mjs OUTDIR`. Regenerate them when the scan app's look changes. The `lanscan-*.webp` files (the `/lanscan` page) come from the lanscan repo: `PLAYWRIGHT_NODE_MODULES=... node scripts/ui-shots.mjs OUTDIR` (a fake scanner with invented demo data, light and dark), converted by `node scripts/lanscan-shots.mjs OUTDIR`. Regenerate them when its web interface changes. `workspace.webp` is not produced here: it is a crop of the
 sandbox dashboard from the sibling dsh-cloud repo (`tests/ui/tour.mjs`, page `grid`, 1280 px,
 sandbox names changed to neutral ones), 1x resolution. Needs `playwright-core` (devDependency) and
 a Chromium build (`CHROMIUM_PATH`, or the Playwright cache).

@@ -1,9 +1,12 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import { LOGIN, WAITLIST } from '../data/scan-home';
+import { REPO } from '../data/lanscan';
 
 // The homepage is the security-scan service; the workspace, video and agents pages live under /workspace and keep their own menu and sign-in.
 const onWorkspace = Astro.url.pathname === '/workspace' || Astro.url.pathname.startsWith('/workspace/');
+// /lanscan is the open-source LAN scanner: its menu points at its own sections and its GitHub repository.
+const onLanscan = Astro.url.pathname === '/lanscan' || Astro.url.pathname.startsWith('/lanscan/');
 ---
 
 <header class="masthead">
@@ -13,7 +16,16 @@ const onWorkspace = Astro.url.pathname === '/workspace' || Astro.url.pathname.st
     </a>
     <nav class="site-nav">
       {
-        onWorkspace ? (
+        onLanscan ? (
+          <>
+            <a href="/">Website scans</a>
+            <a href="/lanscan#features">Features</a>
+            <a href="/lanscan#how">How it works</a>
+            <a href="/lanscan#safety">Safety</a>
+            <a href="/blog">Blog</a>
+            <a href={REPO} class="btn-nav">GitHub</a>
+          </>
+        ) : onWorkspace ? (
           <>
             <a href="/">Security scans</a>
             <a href="/workspace#features">Features</a>

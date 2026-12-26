@@ -10,6 +10,7 @@ interface Props {
   secondary?: { href: string; text: string };
   note?: string;
   shot?: { name: string; alt: string };
+  aside?: { text: string; href: string; link: string };
 }
 const {
   title = 'A private workspace for your',
@@ -19,6 +20,7 @@ const {
   secondary = { href: '#features', text: 'See what else it does' },
   note = 'Invite only while we test. We will email you when your place opens.',
   shot = { name: 'workspace', alt: 'The Framewrite Workspace dashboard with four sandboxes, one in use' },
+  aside,
 } = Astro.props;
 ---
 
@@ -33,6 +35,7 @@ const {
         <a href={secondary.href} class="btn-secondary">{secondary.text}</a>
       </div>
       <p class="hero-note" data-reveal style="--reveal-delay: 180ms">{note}</p>
+      {aside && <p class="hero-aside" data-reveal style="--reveal-delay: 220ms">{aside.text} <a href={aside.href}>{aside.link} &rarr;</a></p>}
     </div>
     <div class="hero-shot" data-reveal style="--reveal-delay: 120ms">
       <Screenshot
@@ -108,6 +111,22 @@ const {
     margin-top: 14px;
     font-size: 0.9rem;
     color: var(--ink-soft);
+  }
+
+  .hero-aside {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .hero-aside a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .hero-aside a:hover {
+    text-decoration: underline;
   }
 
   .hero-shot {

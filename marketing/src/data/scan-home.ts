@@ -13,6 +13,7 @@ export const hero = {
   primary: { href: WAITLIST, text: 'Join the waitlist' },
   secondary: { href: '#how', text: 'See how it works' },
   note: 'Invite only while we test. We will email you when your place opens.',
+  aside: { text: 'Want to scan your home or office network instead?', href: '/lanscan', link: 'Try lanscan, free and open source' },
   shot: { name: 'scan-hero', alt: 'The scan overview: three domains, the latest result of each as a bar of findings by severity, and a list of recent scans' },
 };
 
