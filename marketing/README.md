@@ -31,6 +31,10 @@ src/
     └── starlight-overrides.css -- remaps Starlight's theme vars onto tokens.css
 ```
 
+## Brand images
+
+`public/images/framewrite_icon.png` (favicon), `framewrite_logo.png` (mark, name and tagline) and `framewrite_hero.png` (the share card used for `og:image` and `twitter:image`) are drawn by `node scripts/brand-images.mjs` from the colours and fonts in `tokens.css`, the words in `src/data/scan-home.ts` and the `scan-hero` screenshot. To change one, edit the script and run it again; do not edit the PNGs by hand. `--only icon,logo,hero` draws just some. Needs `playwright-core`, `sharp` and a Chromium build (`CHROMIUM_PATH`). Social sites cache a share image by its address, so a changed card can take a while to show up in link previews.
+
 ## Design tokens
 
 All color/type/spacing values live in `src/styles/tokens.css` as CSS custom properties (`--paper`,
